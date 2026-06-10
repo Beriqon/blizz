@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-gold: #a8854a;
+  --color-gold-light: #c4a06a;
+  --color-gold-deep: #7a5c32;
+  --color-blizz-red: #912a3d;
+  --color-blizz-red-light: #b83d52;
+  --color-sun-warm: #e8943a;
+  --color-sun-bright: #f5c842;
+  --color-cream: #f7f3ec;
+  --color-stone: #ebe4d9;
+  --color-linen: #f1ebe1;
+  --color-ink: #12100e;
+  --color-ink-muted: #3d3832;
+
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
 }
 
 @theme inline {
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-gold-deep: var(--color-gold-deep);
+  --color-blizz-red: var(--color-blizz-red);
+  --color-blizz-red-light: var(--color-blizz-red-light);
+  --color-sun-warm: var(--color-sun-warm);
+  --color-sun-bright: var(--color-sun-bright);
+  --color-cream: var(--color-cream);
+  --color-stone: var(--color-stone);
+  --color-linen: var(--color-linen);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-cormorant);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-blizz-red) 22%, transparent);
+  color: var(--color-ink);
+}
+
+@keyframes hero-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hero-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
